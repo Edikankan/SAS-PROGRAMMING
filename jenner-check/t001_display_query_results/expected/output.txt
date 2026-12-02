@@ -1,0 +1,59 @@
+                                             Single Male Employee Salaries       09:55 Wednesday, December 2, 2026     1
+
+Employee_ID      Salary         Tax
+-----------------------------------
+     120108   27,660.00    9,220.00
+     120106   26,960.00    8,986.67
+                                              Australian Clothing Products       09:55 Wednesday, December 2, 2026     2
+
+Clothing Supplier's Name        Clothing Group        Name of Product
+----------------------------------------------------------------------------------------------
+Hamant Pro Sportswear           Eclipse Clothing      Anorak Jacket
+Hamant Pro Sportswear           Eclipse Clothing      Fleece Pants
+Greenline Sports Ltd            Shoes                 Lucky Tech Shoes
+3Top Sports                     Outdoor Things        Pro Fit Gel Gloves
+                                    U.S. customers older than 50 years on 31DEC2007                                    3
+                                                                                 09:55 Wednesday, December 2, 2026
+
+customer_ID  customer_name                customer_gender  customer_age
+-----------------------------------------------------------------------
+000010       Fonseca              Cleo    M                          71
+000005       Eisenmann            Ulrich  F                          62
+000009       Cantrell             Lena    F                          57
+                                              Cities Where Employees Live        09:55 Wednesday, December 2, 2026     4
+
+City
+------------------------------
+Miami-Dade                   2
+Philadelphia                 3
+San Diego                    1
+                                                   Age at Employment             09:55 Wednesday, December 2, 2026     5
+
+Employee_ID  Birth_Date  Employee_Hire_Date       Age
+-----------------------------------------------------
+     120101  08/18/1980          06/01/2003        22
+     120102  08/11/1973          06/01/1981         7
+     120103  01/22/1953          01/01/1974        20
+     120104  05/11/1958          05/01/1981        22
+     120105  12/21/1944          07/01/1978        33
+     120106  10/28/1944          07/01/1979        34
+     120107  06/04/1964          02/01/1991        26
+     120108  01/03/1964          03/01/1986        22
+     120109  01/24/1964          06/01/1989        25
+     120110  01/17/1964          07/01/1993        29
+                                        Customer Demographics: Gender by Country                                       6
+                                                                                 09:55 Wednesday, December 2, 2026
+
+                                                 Percent
+Country  TotalCustomers  TotalMale  TotalFemale     Male
+--------------------------------------------------------
+AU                    3          1            2    33.3%
+DE                    2          1            1    50.0%
+US                    4          2            2    50.0%
+                                     Countries with more Female than Male Customers                                    7
+                                                                                 09:55 Wednesday, December 2, 2026
+
+              Male     Female
+Country  Customers  Customers
+-----------------------------
+AU               1          2

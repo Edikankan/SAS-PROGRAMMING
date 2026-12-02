@@ -1,0 +1,67 @@
+                                      Customer IDs of Customers who placed orders                                      1
+                                                                                 09:55 Wednesday, December 2, 2026
+
+Customer_ID
+-----------
+          5
+          9
+         10
+         12
+         14
+                                           Total Employees With No Donations     09:55 Wednesday, December 2, 2026     2
+
+Total_Employees
+---------------
+              3
+                                               # of Customers With Orders        09:55 Wednesday, December 2, 2026     3
+
+Total_Customers
+---------------
+              5
+                                               Reps With no Sales in 2007        09:55 Wednesday, December 2, 2026     4
+
+Employee_ID  Employee_Name
+-------------------------------------------
+     120460  Kaiser, Marcel
+     120461  Lyon, Jill
+                                       Name and ID of Customers Who Placed Orders                                      5
+                                                                                 09:55 Wednesday, December 2, 2026
+
+   Row  Customer_ID  Customer_Name
+---------------------------------------------------
+     1            5  Ulrich Eisenmann
+     2            9  Lena Cantrell
+     3           10  Cleo Fonseca
+     4           12  Hanna Ohm
+     5           14  Daniel Ng
+                                        Payroll Report for Sales Representatives                                       6
+                                                                                 09:55 Wednesday, December 2, 2026
+
+
+------------------------------------------------------------------
+Total Paid to ALL Female Sales Representatives     53000         2
+Total Paid to ALL Male Sales Representatives       60000         2
+                                          Sales Data for 1st and 2nd Qtrs 2007   09:55 Wednesday, December 2, 2026     7
+
+Order_ID  Order_Type  Total_Retail_Price  Customer_ID
+-----------------------------------------------------
+       1           1                 100            .
+       2           2                 200            .
+       3           1                   .            9
+       4           3                   .           12
+                                            Comparing UNION and OUTER UNION      09:55 Wednesday, December 2, 2026     8
+
+Order_ID  Order_Type  Total_Retail_Price
+----------------------------------------
+       1           1                 100
+       2           2                 200
+       3           1                   9
+       4           3                  12
+                                            Comparing UNION and OUTER UNION      09:55 Wednesday, December 2, 2026     9
+
+Order_ID  Order_Type  Total_Retail_Price  Order_ID  Order_Type  Customer_ID
+---------------------------------------------------------------------------
+       1           1                 100         .           .            .
+       2           2                 200         .           .            .
+       .           .                   .         3           1            9
+       .           .                   .         4           3           12
