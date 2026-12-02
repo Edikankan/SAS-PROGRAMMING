@@ -1,0 +1,158 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* sample stand-ins for the Orion training tables the script reads */
+4          libname orion ".";
+NOTE: Library ORION assigned path=..
+5          data orion.employee_payroll;
+6            input Employee_ID Employee_Gender $ Marital_Status $ Salary Birth_Date :date9. Employee_Hire_Date :date9. Employee_Term_Date :date9.;
+7            format Birth_Date Employee_Hire_Date Employee_Term_Date date9.;
+8            datalines;
+19         ;
+20         run;
+NOTE: DATA ORION.EMPLOYEE_PAYROLL
+
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: The data set ORION.EMPLOYEE_PAYROLL has 10 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+21         data orion.product_dim;
+22           length Supplier_Name $30 Product_Group $20 Product_Name $40 Product_Category $15 Supplier_Country $2;
+23           input Supplier_Name & $ Product_Group & $ Product_Name & $ Product_Category & $ Supplier_Country $;
+24           datalines;
+31         ;
+32         run;
+NOTE: DATA ORION.PRODUCT_DIM
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set ORION.PRODUCT_DIM has 6 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+33         data orion.customer;
+34           length Customer_LastName $20 Customer_FirstName $15 Gender $1 Country $2;
+35           input Customer_ID Customer_LastName $ Customer_FirstName $ Gender $ Country $ Birth_Date :date9.;
+36           format Birth_Date date9.;
+37           datalines;
+47         ;
+48         run;
+NOTE: DATA ORION.CUSTOMER
+
+NOTE: Processing inline DATALINES (9 lines)
+
+NOTE: The data set ORION.CUSTOMER has 9 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+49         data orion.employee_addresses;
+50           length Employee_Name $30 City $20;
+51           input Employee_ID Employee_Name & $ City & $;
+52           datalines;
+59         ;
+60         run;
+NOTE: DATA ORION.EMPLOYEE_ADDRESSES
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set ORION.EMPLOYEE_ADDRESSES has 6 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+61
+62         *******************Question 1*****************;
+63         /*Enhancing Output with Titles and Formats*/
+64         proc sql;
+65         	title"Single Male Employee Salaries";
+66         	select Employee_ID, Salary format=comma10.2, (Salary/3) as Tax
+67         		format=COMMA10.2 from orion.employee_payroll where (Employee_Gender="M" and
+68         		Marital_Status="S") and Employee_Term_Date is not missing order by Salary
+69         		desc;
+70         quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+71
+72         title;
+73         *******************Question 2*****************;
+74         /*Using Formats to Limit the Width of Columns in the Output*/
+75         proc sql;
+76         	title"Australian Clothing Products";
+77         	select Supplier_name label="Clothing Supplier's Name", product_group
+78         		"Clothing Group", product_name "Name of Product" from orion.product_dim where
+79         		product_category="Clothes" and supplier_country="AU" order by Product_name;
+80         quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+81
+82         title;
+83         *******************Question 3*****************;
+84         /*Enhancing Output with Multiple Techniques*/
+85         proc sql;
+86         	title"U.S. customers older than 50 years on 31DEC2007";
+87         	select put(customer_ID, z6.) as customer_ID,
+88         		(Customer_LastName|| " " || Customer_FirstName) as customer_name, gender as
+89         		customer_gender, int(('31DEC2007'd-Birth_Date)/365.25) as customer_age from
+90         		orion.customer where (country="US" and calculated customer_age > 50) order by
+91         		4 desc, Customer_LastName, Customer_FirstName;
+92         quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+93
+94         title;
+95         *******************Question 4*****************;
+96         /*summarizing Data*/
+97         proc sql;
+98         	title"Cities Where Employees Live";
+99         	select city, count(*) from orion.employee_addresses group by City order by
+100        		City;
+101        quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+102
+103        title;
+104        *******************Question 5*****************;
+105        /*Using SAS Functions*/
+106        proc sql;
+107        	title"Age at Employment";
+108        	select employee_id, birth_date format=MMDDYY10., employee_hire_date
+109        		format=MMDDYY10., int((Employee_Hire_Date - Birth_Date)/365.25) as Age from
+110        		orion.employee_payroll;
+111        quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+112
+113        title;
+114        *******************Question 6*****************;
+115        /*Summarizing Data*/
+116        proc sql;
+117        	title"Customer Demographics: Gender by Country";
+118        	select country, count(*) as TotalCustomers, sum(gender="M") as TotalMale,
+119        		sum(gender="F") as TotalFemale, calculated TotalMale / calculated
+120        		TotalCustomers "Percent Male" format=percent6.2 from orion.customer group by
+121        		country order by 5, country;
+122        quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+123
+124        title;
+125        *******************Question 7*****************;
+126        /*Summarizing Data in Groups*/
+127        proc sql;
+128        	title"Countries with more Female than Male Customers";
+129        	select country as Country, sum(gender="M") 'Male Customers', sum(gender="F")
+130        		'Female Customers' from orion.customer group by country
+131        		having ((sum(gender="F")) > (sum(gender="M") )) order by 3 desc;
+132        quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+133
+134        title;

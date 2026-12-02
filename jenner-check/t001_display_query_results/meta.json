@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_display_query_results",
+  "source_file": "DisplayingQueryResults.sas",
+  "source_blob_sha": "d5809d2fb8dd4de48769a1d3f50b44231095d868",
+  "source_commit": "472e6bc7074bf26aae46f20bea0121f9feebda28",
+  "notes": "Script is the repo file minus its libname line; the Orion tables are replaced by small inline datalines stand-ins in autoexec.sas."
+}

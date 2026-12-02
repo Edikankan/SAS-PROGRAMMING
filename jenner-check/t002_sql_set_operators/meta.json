@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_sql_set_operators",
+  "source_file": "SQLSetOperaors.sas",
+  "source_blob_sha": "13ce49f96d39097b6d5f3021f8473d12bbe161e4",
+  "source_commit": "472e6bc7074bf26aae46f20bea0121f9feebda28",
+  "notes": "Script is the repo file minus its libname line; the Orion tables are replaced by small inline datalines stand-ins in autoexec.sas."
+}
